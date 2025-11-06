@@ -1,0 +1,15 @@
+{
+  "name": "pet-adoption",
+  "version": "1.0.0",
+  "description": "##Week-1 Progress - Created Mysql Database - Added 3 tables: Pets, Users, Applications - Loaded database with two shelters and pets.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

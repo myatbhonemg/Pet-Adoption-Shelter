@@ -1,0 +1,56 @@
+body{
+    font-family: Arial, sans-serif;
+    background: white;
+    margin: 0;
+    padding 0;
+}
+
+header{
+    background: #2b6cb0;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2{margin:0;}
+nav a{
+    color:white;
+    margin-left: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.pet-list{
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.pet-card{
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px;
+    width: 250 px;
+    text-align: center;
+
+}
+
+.pet-card img{
+    width: 100%;
+    border-radius: 10px;
+}
+button{
+    background: #2b6cb0;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover{
+    background: #2c5282;
+}
