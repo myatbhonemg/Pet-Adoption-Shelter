@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= pet.name %> - Pet Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1><%= pet.name %></h1>
+    <a href="/">Back To Home</a>
+</header>
+
+<main>
+    <img src="<%= pet.photo_url %>" class="details-photo" alt="<%= pet.name %>">
+
+    <h2><%= pet.name %></h2>
+    <p><strong>Breed:</strong> <%= pet.species_breed %></p>
+    <p><strong>Age:</strong> <%= pet.age %> years</p>
+    <p><strong>Size:</strong> <%= pet.size %></p>
+    <p><strong>Temperament:</strong> <%= pet.temperament %></p>
+
+    <h3>Description</h3>
+    <p><%= pet.description %></p>
+
+    <h3>Shelter Contact</h3>
+    <p><strong>Email:</strong> <%= pet.shelter_email %></p>
+    <p><strong>Phone:</strong> <%= pet.shelter_phone %></p>
+
+    <a href="/apply/<%= pet.pet_id %>">
+        <button class = "apply-btn">Apply to Adopt</button>
+    </a>
+
+</main>
+
+</body>
+</html>

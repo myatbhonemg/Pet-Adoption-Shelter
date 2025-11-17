@@ -18,23 +18,22 @@
     <main>
         <section class="pet-list">
             <h2>Available Pets</h2>
-            <div class = "pet-card">
-                <img src="public/images/sample-dog.jpg" alt="Dog">
-                <h3>Bella</h3>
-                <p>Dog - Labrador Retriever</p>
-                <p>Age: 3 years</p>
-                <p>Friendly</p>
-                <button>View Details</button>
+            <div class="pet-list">
+                <%pets.forEach(pet =>{ %>
+                    <div class="pet-card">
+                        <img src="<%= pet.photo_url %>" alt="<%= pet.name %>">
+                        <h3><%= pet.name %></h3>
+                        <p><%= pet.species_breed %></p>
+                        <p>Age: <%= pet.age %> years</p>
+                        <p><%= pet.temperament %></p>
+                        <a href="/pet/<%= pet.pet_id %>">
+                            <button>View Details</button>
+                        </a>
+                    </div>
+                
+                <%}) %>
             </div>
-
-            <div class = "pet-card">
-                <img src="public/images/sample-cat.jpg" alt="Cat">
-                <h3>Max</h3>
-                <p>Cat - Siamese</p>
-                <p>Age: 2 years</p>
-                <p>Calm</p>
-                <button>View Details</button>
-            </div>
+                
         </section>
     </main>
 

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply to Adopt<%= pet.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Apply to Adopt<%= pet.name %></h1>
+    <a href="/pet/<%= pet.pet_id %>"> Back To Pet Details</a>
+</header>
+
+<main>
+    <form action="/apply/<%= pet.pet_id %>" method="POST" class="apply-form">
+
+        <label>Home Setup</label>
+        <textarea name="home_setup" required></textarea>
+
+        <button type="submit">Submit Application</button>
+    </form>
+</main>
+
+</body>
+</html>
