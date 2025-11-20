@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Pet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Add New Pet</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/mypets">My Pets</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>List a Pet for Adoption</h2>
+
+    <form action ="/pets/add" method="POST">
+
+        <label>Pet Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Breed:</label>
+        <input type="text" name="species_breed" required>
+
+        <label>Photo URL:</label>
+        <input type="text" name="photo_url" placeholder="images/dog.jpg" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="0" required>
+
+        <label>Size:</label>
+        <select name = "size" required>
+            <option value="Small">Small</option>
+            <option value="Medium">Medium</option>
+            <option value="Large">Large</option>
+        </select>
+
+        <label>Temperament:</label>
+        <input type="text" name="temperament" placeholder="Friendly, Calm, Energetic"> 
+
+        <label>Description:</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <button type="submit">Add Pet</button>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "UTF-8"/>
+    <titel>Shelter Login</title>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header>
+    <h1>Shelter Login</h1>
+    <a href="/"> Back to Home</a>   
+</header>
+<main>
+    <% if (typeof error !=="undefined"){ %>
+        <p style="color: red;"><%= error %></p>
+    <%}%>
+    <form action="/login" method = "POST" class="login-form">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</main>
+</body>
+</html>

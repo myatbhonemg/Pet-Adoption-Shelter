@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Pets</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Pets</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/mypets">My Pets</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Welcome, <%= username %>!</h2>
+
+    <a href="/pets/add" class="add-btn">+ Add New Pet</a>
+    <section class ="pet-list">
+        <% if(pets.length === 0){%>
+            <p>No pets listed yet.</p>
+        <% } else {%>
+            <% pets.forEach(pet => {%>
+                <div class="pet-card">
+                    <img src="<%= pet.photo_url %>" alt="<%= pet.name %>">
+                    <h3><%=pet.name %></h3>
+                    <p><%= pet.species_breed %></p>
+                    <p>Age: <%= pet.age %></p>
+                    <p>Status: <%= pet.status %></p>
+                </div>
+            <%})%>
+        <%}%>
+    </section>
+</main>
+
+</body>
+</html>
