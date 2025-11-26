@@ -43,7 +43,8 @@ app.get("/pet/:id", async (req, res) => {
         }
 
         const pet = rows[0];
-        res.render("pet-details", { pet });
+        const approved = req.query.approved ==="1";
+        res.render("pet-details", { pet,approved });
 
     } catch (err) {
         console.error("Database error:", err);
@@ -129,7 +130,11 @@ app.post("/login", async (req, res) => {
     }
 });
 app.get("/logout", (req,res)=>{
-    res.session.destroy(()=>{
+    req.session.destroy(err=>{
+        if (err){
+            console.error("Logout error:", err);
+            return res.status(500).send("Logout failid");
+        }
         res.redirect("/");
     });
 });
@@ -151,6 +156,108 @@ app.get("/mypets", async (req,res)=>{
     }catch(err){
         console.error("Database error:", err);
         res.status(500).send("Error loading dashboard");
+    }
+});
+
+app.get("/applications", async (req,res)=>{
+    if(!req.session.userId || req.session.role != "shelter"){
+        return res.redirect("/login");
+    }
+    
+    try{
+        const shelterId = req.session.userId;
+        const[applications]=await pool.query(
+            `SELECT a.application_id, a.status, a.home_setup, a.prior_pets,
+                p.name AS pet_name,
+                u.username AS adopter_name, u.email AS adopter_email
+            FROM applications a
+            JOIN pets p ON a.pet_id = p.pet_id
+            JOIN users u ON a.adopter_id = u.user_id
+            WHERE p.shelter_id = ?`, 
+            [shelterId]
+            
+        );
+        res.render("applications",{applications});
+    }catch(err){
+        console.error("Database error:", err);
+        res.status(500).send("Error loading applications");
+    }
+});
+
+app.post("/applications/:id/status", async (req, res) => {
+    try {
+        const applicationId = req.params.id;
+        const{status} = req.body;
+
+        await pool.query(
+            "UPDATE applications SET status =? WHERE application_id=?",
+            [status, applicationId]
+        );
+
+        if (status!=="Approved"){
+            return res.redirect("/applications");
+        }
+
+        const[[appData]]=await pool.query(
+            "SELECT pet_id FROM applications WHERE application_id=?",
+            [applicationId]
+        );
+        const petId =appData.pet_id;
+
+        await pool.query(
+            "UPDATE pets SET status ='Adopted' WHERE pet_id=?",
+            [petId]
+        );
+
+        console.log(`Pet #${petId} id now marked as Adopted.`);
+
+        await pool.query(
+            `UPDATE applications
+             SET status = 'Declined'
+             WHERE pet_id = ? AND application_id != ?`,
+            [petId, applicationId]
+        );
+        console.log(`All other applications for pet#${petId} have been declined`);
+
+        console.log("Mock Emails:");
+        console.log(`Applicant for application #${applicationId}: Approved`);
+        console.log(`Other applicants: Declined`);
+        return res.redirect(`/pet/${petId}?approved=1`);
+    } catch (err) {
+        console.error("Database error:", err);
+        res.status(500).send("Error updating pet");
+    }
+});
+
+app.post("/mypets/:id/toggle", async (req, res) => {
+    try {
+        if(!req.session.userId || req.session.role != "shelter"){
+        return res.redirect("/login");
+        }
+        const petId = req.params.id;
+
+        const[[pet]]=await pool.query(
+            "SELECT status FROM pets WHERE pet_id=? AND shelter_id=?",
+            [petId, req.session.userId]
+        );
+
+        if (!pet){
+            return res.status(404).send("Pet not found");
+        }
+
+        const newStatus =pet.status === "Active"? "Adopted":"Active";
+
+        await pool.query(
+            "UPDATE pets SET status =? WHERE pet_id=?",
+            [newStatus, petId]
+        );
+
+        console.log(`Pet #${petId} status changed to ${newStatus}`);
+        res.redirect("/mypets");
+    
+    } catch (err) {
+        console.error("Database error:", err);
+        res.status(500).send("Error toggling pet status");
     }
 });
 

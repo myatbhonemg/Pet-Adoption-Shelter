@@ -24,9 +24,12 @@
     <p><%= pet.description %></p>
 
     <h3>Shelter Contact</h3>
-    <p><strong>Email:</strong> <%= pet.shelter_email %></p>
-    <p><strong>Phone:</strong> <%= pet.shelter_phone %></p>
-
+    <% if (approved){%>
+        <p><strong>Email:</strong> <%= pet.shelter_email %></p>
+        <p><strong>Phone:</strong> <%= pet.shelter_phone %></p>
+    <%}else{%>
+        <p>You must have an approved application to view shelter contact.</p>
+    <%}%>
     <a href="/apply/<%= pet.pet_id %>">
         <button class = "apply-btn">Apply to Adopt</button>
     </a>
